@@ -23,7 +23,7 @@ export default async function AdminProductsPage() {
         <table style={{ width: '100%', borderCollapse: 'collapse' }}>
           <thead>
             <tr style={{ borderBottom: '1px solid #333' }}>
-              <th style={th}>ID KATRYA</th>
+              <th style={th}>ID Connexshion</th>
               <th style={th}>Marque</th>
               <th style={th}>Produit</th>
               <th style={th}>Catégorie</th>

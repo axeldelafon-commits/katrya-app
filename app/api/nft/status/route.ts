@@ -2,7 +2,7 @@
  * app/api/nft/status/route.ts
  * GET /api/nft/status
  *
- * Diagnostic blockchain KATRYA — aucune transaction, aucun gas depense.
+ * Diagnostic blockchain Connexshion — aucune transaction, aucun gas depense.
  * ACCES : admin connecte uniquement.
  *
  * Retourne : variables d'env manquantes, adresse du wallet admin (derivee de

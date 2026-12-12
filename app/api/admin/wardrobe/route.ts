@@ -119,12 +119,12 @@ export async function POST(req: NextRequest) {
 
     // ---- 1. Create the product ------------------------------------------------
     const cleanName = name.trim()
-    const cleanBrand = (brand ?? '').trim() || 'KATRYA'
+    const cleanBrand = (brand ?? '').trim() || 'Connexshion'
     // If brand not given but name has multiple words, use first word as brand
-    const splitBrand = cleanBrand === 'KATRYA' && cleanName.includes(' ')
+    const splitBrand = cleanBrand === 'Connexshion' && cleanName.includes(' ')
       ? cleanName.split(' ')[0]
       : cleanBrand
-    const modelName = cleanBrand === 'KATRYA' && cleanName.includes(' ')
+    const modelName = cleanBrand === 'Connexshion' && cleanName.includes(' ')
       ? cleanName.split(' ').slice(1).join(' ')
       : cleanName
 

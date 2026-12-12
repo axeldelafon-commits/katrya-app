@@ -2,7 +2,7 @@
  * app/api/nft/metadata/[tokenId]/route.ts
  * GET /api/nft/metadata/:tokenId
  *
- * Retourne les métadonnées JSON ERC-721 pour un token KATRYA.
+ * Retourne les métadonnées JSON ERC-721 pour un token Connexshion.
  * Compatible OpenSea / Polygonscan / tout marketplace NFT.
  *
  * Format de réponse :
@@ -83,21 +83,21 @@ export async function GET(
 
   // Construction des métadonnées ERC-721 standard
   const metadata = {
-    name: `KATRYA Passport #${cert.token_id}`,
+    name: `Connexshion Passport #${cert.token_id}`,
     description: product
-      ? `Passeport numérique certifié blockchain pour ${product.brand} ${product.model_name}. Authenticité garantie par KATRYA NFC.`
-      : `Passeport numérique KATRYA #${cert.token_id} certifié sur Polygon.`,
+      ? `Passeport numérique certifié blockchain pour ${product.brand} ${product.model_name}. Authenticité garantie par Connexshion NFC.`
+      : `Passeport numérique Connexshion #${cert.token_id} certifié sur Polygon.`,
     image: imageUrl,
     external_url: `${baseUrl}/p/${cert.katrya_id}`,
     background_color: '000000',
     attributes: [
       {
-        trait_type: 'KATRYA ID',
+        trait_type: 'Connexshion ID',
         value: cert.katrya_id || '',
       },
       {
         trait_type: 'Marque',
-        value: product?.brand || 'KATRYA',
+        value: product?.brand || 'Connexshion',
       },
       {
         trait_type: 'Modèle',

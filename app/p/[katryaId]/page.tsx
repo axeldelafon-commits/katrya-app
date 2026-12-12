@@ -90,7 +90,7 @@ export default async function PassportPage({ params }: PageProps) {
   const publicData = passport?.public_data as any
 
   // Charte de la marque. Le passeport est la seule page que voit l'acheteur
-  // apres un scan : elle porte l'identite de la marque, pas celle de KATRYA.
+  // apres un scan : elle porte l'identite de la marque, pas celle de Connexshion.
   const theme = resolveTheme(org?.theme)
   // Couleur de la marque la ou il faut du contraste (texte, aplat portant du
   // blanc). Retombe sur l'encre du passeport si l'accent est trop clair.
@@ -155,7 +155,7 @@ export default async function PassportPage({ params }: PageProps) {
             className={`text-xs uppercase tracking-widest ${displayClass}`}
             style={{ color: 'var(--pp-label)' }}
           >
-            {org?.name || 'KATRYA'}
+            {org?.name || 'Connexshion'}
           </p>
           <h1 className={`text-3xl font-bold mt-1 ${displayClass}`}>{product.model_name}</h1>
           <p className="mt-2 text-sm" style={{ color: 'var(--pp-label)' }}>
@@ -166,7 +166,7 @@ export default async function PassportPage({ params }: PageProps) {
         <Panel accent={theme.accent}>
           <PanelTitle displayClass={displayClass}>Passeport numérique</PanelTitle>
           <div className="space-y-2 text-sm">
-            <Row label="ID KATRYA" value={<span className="font-mono text-xs">{product.katrya_id}</span>} />
+            <Row label="ID Connexshion" value={<span className="font-mono text-xs">{product.katrya_id}</span>} />
             <Row label="Marque" value={product.brand} />
             <Row label="Modèle" value={product.model_name} />
             {product.serial_number && (
@@ -335,7 +335,7 @@ export default async function PassportPage({ params }: PageProps) {
           className={`text-xs tracking-widest uppercase ${displayClass}`}
           style={{ color: 'var(--pp-label)' }}
         >
-          Powered by KATRYA NFC
+          Powered by Connexshion NFC
         </p>
       </div>
     </main>
@@ -357,7 +357,7 @@ function BrandMark({
       // eslint-disable-next-line @next/next/no-img-element
       <img
         src={theme.logoUrl}
-        alt={name || 'KATRYA'}
+        alt={name || 'Connexshion'}
         style={{ height: theme.logoHeight ?? 34 }}
         className="w-auto"
       />
@@ -368,7 +368,7 @@ function BrandMark({
       className={`text-xs tracking-[0.3em] uppercase ${displayClass}`}
       style={{ color: 'var(--pp-label)' }}
     >
-      {name || 'KATRYA'}
+      {name || 'Connexshion'}
     </span>
   )
 }
@@ -435,7 +435,7 @@ function StatusPage({
   return (
     <main className={`min-h-screen ${SURFACE} flex flex-col items-center justify-center px-6`}>
       <div className="text-center max-w-md">
-        <h1 className="text-4xl font-bold mb-4">KATRYA</h1>
+        <h1 className="text-4xl font-bold mb-4">Connexshion</h1>
         <p className={`text-lg mb-2 ${tone === 'danger' ? 'text-red-700' : 'text-amber-700'}`}>
           {title}
         </p>
@@ -456,7 +456,7 @@ function PassportNotPublished({ katryaId }: { katryaId: string }) {
   return (
     <StatusPage tone="warning" title="Passeport pas encore publié">
       <p className="text-sm mb-2" style={{ color: 'var(--pp-text-2)' }}>
-        Cette puce est bien enregistrée chez KATRYA, mais le passeport du
+        Cette puce est bien enregistrée chez Connexshion, mais le passeport du
         produit {katryaId} n&apos;a pas encore été publié par la marque.
       </p>
       <p className="text-xs mb-8" style={{ color: 'var(--pp-label)' }}>
