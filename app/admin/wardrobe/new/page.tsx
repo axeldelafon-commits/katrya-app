@@ -65,7 +65,7 @@ export default function NewWardrobeItemPage() {
     <div style={{ maxWidth: 600 }}>
       <h1 style={{ fontSize: 24, fontWeight: 700, letterSpacing: 2, marginBottom: 12 }}>Ajouter un article</h1>
       <p style={{ color: '#888', fontSize: 13, marginBottom: 32, lineHeight: 1.5 }}>
-        Cette action crée un produit dans le catalogue KATRYA (avec un identifiant
+        Cette action crée un produit dans le catalogue Connexshion (avec un identifiant
         KTR-XXX), associe une photo et une puce NFC si vous les fournissez, puis
         ajoute le produit à <em>votre</em> dressing personnel.
       </p>

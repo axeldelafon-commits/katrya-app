@@ -2,7 +2,7 @@
  * app/api/nft/mint/route.ts
  * POST /api/nft/mint
  *
- * Minte un NFT ERC-721 sur Polygon pour un produit KATRYA.
+ * Minte un NFT ERC-721 sur Polygon pour un produit Connexshion.
  * Utilise ethers.js + Alchemy (stack 100% gratuit).
  *
  * ACCES : admin connecte uniquement (chaque appel depense du gas reel).

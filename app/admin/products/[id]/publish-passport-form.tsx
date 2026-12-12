@@ -30,7 +30,7 @@ function initialForm(product: Product, latest: Passport) {
     material_composition: str(pub.material_composition),
     country_of_manufacture: str(pub.country_of_manufacture),
     care_instructions: str(pub.care_instructions),
-    authenticity_message: str(pub.authenticity_message, 'Produit vérifié par KATRYA'),
+    authenticity_message: str(pub.authenticity_message, 'Produit vérifié par Connexshion'),
     main_image_url: str(pub.main_image_url),
     story_headline: str(story.headline),
     story_intro: str(story.intro),

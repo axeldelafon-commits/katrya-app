@@ -3,7 +3,7 @@
  * Garde d'authentification pour les routes API sensibles.
  *
  * Les routes /api/nft/* declenchent des transactions on-chain payees en POL
- * par le wallet KATRYA : elles doivent etre reservees aux admins connectes.
+ * par le wallet Connexshion : elles doivent etre reservees aux admins connectes.
  * getUser() (et non getSession()) est utilise car il valide le JWT
  * cote serveur aupres de Supabase.
  */

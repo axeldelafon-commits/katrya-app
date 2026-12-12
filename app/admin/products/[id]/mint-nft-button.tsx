@@ -160,7 +160,7 @@ export default function MintNFTButton({
       </button>
       <p style={{ fontSize: 12, color: '#555', margin: 0 }}>
         Mint un NFT ERC-721 immuable sur Polygon Mainnet.
-        Le token sera lié à cet ID KATRYA et traçable sur Polygonscan.
+        Le token sera lié à cet ID Connexshion et traçable sur Polygonscan.
       </p>
     </div>
   )

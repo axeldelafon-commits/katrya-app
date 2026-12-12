@@ -1,6 +1,6 @@
 import { randomBytes } from 'crypto'
 
-// Génère un identifiant KATRYA unique
+// Génère un identifiant Connexshion unique
 // Format: KTRY-XXXXXXXXXXXX
 const ALPHABET = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789'
 

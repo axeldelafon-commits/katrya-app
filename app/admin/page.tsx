@@ -21,7 +21,7 @@ export default async function AdminPage() {
     <main className="min-h-screen bg-gray-950 text-white p-6">
       <div className="max-w-6xl mx-auto">
         <div className="flex items-center justify-between mb-8">
-          <h1 className="text-2xl font-bold">KATRYA Admin</h1>
+          <h1 className="text-2xl font-bold">Connexshion Admin</h1>
           <span className="text-sm text-gray-400">{user.email}</span>
         </div>
 

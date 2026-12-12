@@ -57,7 +57,7 @@ export async function GET(
     .sort((a: any, b: any) => (a.position ?? 0) - (b.position ?? 0))
 
   const attributes: Array<{ trait_type: string; value: string | number }> = [
-    { trait_type: 'KATRYA ID', value: product.katrya_id },
+    { trait_type: 'Connexshion ID', value: product.katrya_id },
     { trait_type: 'Marque', value: product.brand ?? '' },
     { trait_type: 'Modele', value: product.model_name ?? '' },
     { trait_type: 'Categorie', value: product.category ?? '' },
@@ -72,7 +72,7 @@ export async function GET(
   return NextResponse.json(
     {
       name: `${product.brand} ${product.model_name} — ${product.katrya_id}`,
-      description: `Passeport numerique KATRYA certifie sur Polygon pour ${product.brand} ${product.model_name}. Authenticite garantie par puce NFC.`,
+      description: `Passeport numerique Connexshion certifie sur Polygon pour ${product.brand} ${product.model_name}. Authenticite garantie par puce NFC.`,
       image: images[0]?.url ?? '',
       external_url: `${baseUrl}/p/${product.katrya_id}`,
       background_color: '000000',

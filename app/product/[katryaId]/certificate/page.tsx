@@ -1,7 +1,7 @@
 /**
  * app/product/[katryaId]/certificate/page.tsx
  *
- * Page publique de certificat d'authenticité blockchain KATRYA.
+ * Page publique de certificat d'authenticité blockchain Connexshion.
  * Accessible par n'importe qui via l'URL :
  *   https://katrya-app.vercel.app/product/KTR-0042/certificate
  *
@@ -82,7 +82,7 @@ export default async function CertificatePage({ params }: Props) {
       <div className="bg-black text-white">
         <div className="max-w-3xl mx-auto px-6 py-4 flex items-center justify-between">
           <Link href="/" className="text-white font-semibold tracking-widest text-sm uppercase hover:opacity-70 transition">
-            KATRYA
+            Connexshion
           </Link>
           <p className="text-gray-400 text-xs">Certificat d'authenticité</p>
         </div>
@@ -232,7 +232,7 @@ export default async function CertificatePage({ params }: Props) {
             sur la blockchain Polygon. Il ne peut pas être falsifié.
           </p>
           <Link href="/" className="inline-block mt-4 text-sm font-medium text-gray-700 hover:text-black transition">
-            ← Retour à KATRYA
+            ← Retour à Connexshion
           </Link>
         </div>
 

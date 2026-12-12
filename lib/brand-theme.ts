@@ -2,7 +2,7 @@
  * Charte graphique par marque.
  *
  * Le passeport est la seule page que voit l'acheteur apres un scan : elle doit
- * porter l'identite de la marque, pas celle de KATRYA. Le theme est stocke en
+ * porter l'identite de la marque, pas celle de Connexshion. Le theme est stocke en
  * base (organizations.theme, jsonb) pour qu'une nouvelle marque n'exige aucune
  * modification de code.
  *
