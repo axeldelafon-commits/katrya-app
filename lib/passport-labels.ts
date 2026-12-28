@@ -25,11 +25,34 @@ const LABELS: Record<string, string> = {
   made_on: 'Date de réalisation',
 }
 
-/** Champs deja affiches ailleurs sur la page, ou non affichables. */
-const HIDDEN = new Set(['main_image_url', 'story', 'brand', 'product_name'])
+const LABELS_EN: Record<string, string> = {
+  product_name: 'Model',
+  brand: 'Brand',
+  category: 'Category',
+  size: 'Size',
+  color: 'Colour',
+  material_composition: 'Composition',
+  care_instructions: 'Care',
+  country_of_manufacture: 'Country of manufacture',
+  authenticity_message: 'Authenticity',
+  serial_number: 'Serial number',
+  collection: 'Collection',
+  season: 'Season',
+  made_by: 'Made by',
+  made_at: 'Place of manufacture',
+  made_on: 'Date of making',
+}
 
-export function passportFieldLabel(key: string): string {
-  if (LABELS[key]) return LABELS[key]
+/**
+ * Champs deja affiches ailleurs sur la page, ou non affichables.
+ * `i18n` porte les traductions : donnee de structure, jamais une ligne du
+ * tableau.
+ */
+const HIDDEN = new Set(['main_image_url', 'story', 'brand', 'product_name', 'i18n'])
+
+export function passportFieldLabel(key: string, locale: 'fr' | 'en' = 'fr'): string {
+  const table = locale === 'en' ? LABELS_EN : LABELS
+  if (table[key]) return table[key]
   const spaced = key.replace(/_/g, ' ')
   return spaced.charAt(0).toUpperCase() + spaced.slice(1)
 }

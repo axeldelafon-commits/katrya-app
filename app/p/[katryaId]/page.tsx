@@ -6,6 +6,8 @@ import ImageGallery from './ImageGallery'
 import { resolveTheme, accentInk, type BrandTheme } from '@/lib/brand-theme'
 import { passportFieldLabel, isHiddenPassportField } from '@/lib/passport-labels'
 import { categoryLabel } from '@/lib/categories'
+import { UI, resolveLocale, dateLocale, localizedPublicData, type Locale } from '@/lib/i18n'
+import LanguageSelector from './LanguageSelector'
 
 /**
  * Jamais de cache sur un passeport.
@@ -38,9 +40,10 @@ const SURFACE = 'passport-surface bg-[color:var(--pp-bg)] text-[color:var(--pp-f
 
 interface PageProps {
   params: { katryaId: string }
+  searchParams?: { lang?: string }
 }
 
-export default async function PassportPage({ params }: PageProps) {
+export default async function PassportPage({ params, searchParams }: PageProps) {
   const { katryaId } = params
   // Lecture cote serveur avec la cle de service : les donnees publiques du
   // passeport sont choisies ici, colonne par colonne, plutot que d'etre
@@ -87,11 +90,18 @@ export default async function PassportPage({ params }: PageProps) {
     : null
 
   const org = product.organizations as any
-  const publicData = passport?.public_data as any
+  const rawPublicData = passport?.public_data as any
 
   // Charte de la marque. Le passeport est la seule page que voit l'acheteur
   // apres un scan : elle porte l'identite de la marque, pas celle de Connexshion.
   const theme = resolveTheme(org?.theme)
+
+  // Langue : le choix du visiteur (?lang=) l'emporte, sinon la langue par
+  // defaut de la marque. Le contenu est ensuite rendu dans cette langue, avec
+  // repli sur la version de base champ par champ.
+  const locale: Locale = resolveLocale(searchParams?.lang, theme.defaultLocale ?? 'fr')
+  const t = UI[locale]
+  const publicData = localizedPublicData(rawPublicData, locale)
   // Couleur de la marque la ou il faut du contraste (texte, aplat portant du
   // blanc). Retombe sur l'encre du passeport si l'accent est trop clair.
   const ink = accentInk(theme.accent)
@@ -121,23 +131,27 @@ export default async function PassportPage({ params }: PageProps) {
   return (
     <main className={`min-h-screen ${SURFACE} ${bodyClass}`}>
       <div
-        className="px-6 py-4 flex items-center justify-between gap-4"
+        className="px-6 py-4 grid grid-cols-[1fr_auto_1fr] items-center gap-3"
         style={{ borderBottom: '1px solid var(--pp-line)' }}
       >
-        <BrandMark theme={theme} name={org?.name} displayClass={displayClass} />
-        <div className="flex items-center gap-3 shrink-0">
-          <span
-            className={`hidden sm:inline text-xs tracking-[0.2em] uppercase ${displayClass}`}
-            style={{ color: 'var(--pp-label)' }}
-          >
-            Passeport Produit
-          </span>
+        {/* Gauche : selecteur de langue */}
+        <div className="justify-self-start">
+          <LanguageSelector current={locale} accent={ink} />
+        </div>
+
+        {/* Centre : grand logo de la marque (repli sur son nom) */}
+        <div className="justify-self-center">
+          <HeaderLogo theme={theme} name={org?.name} displayClass={displayClass} />
+        </div>
+
+        {/* Droite : lien dressing */}
+        <div className="justify-self-end">
           <Link
             href="/wardrobe"
-            className={`text-xs tracking-[0.2em] uppercase px-3 py-1 rounded-full transition-colors hover:opacity-70 ${displayClass}`}
+            className={`text-xs tracking-[0.2em] uppercase px-3 py-1 rounded-full transition-colors hover:opacity-70 whitespace-nowrap ${displayClass}`}
             style={{ color: 'var(--pp-label)', border: '1px solid var(--pp-line)' }}
           >
-            Mon dressing
+            {t.myWardrobe}
           </Link>
         </div>
       </div>
@@ -159,30 +173,30 @@ export default async function PassportPage({ params }: PageProps) {
           </p>
           <h1 className={`text-3xl font-bold mt-1 ${displayClass}`}>{product.model_name}</h1>
           <p className="mt-2 text-sm" style={{ color: 'var(--pp-label)' }}>
-            {categoryLabel(product.category)}
+            {categoryLabel(product.category, locale)}
           </p>
         </div>
 
         <Panel accent={theme.accent}>
-          <PanelTitle displayClass={displayClass}>Passeport numérique</PanelTitle>
+          <PanelTitle displayClass={displayClass}>{t.digitalPassport}</PanelTitle>
           <div className="space-y-2 text-sm">
-            <Row label="ID Connexshion" value={<span className="font-mono text-xs">{product.katrya_id}</span>} />
-            <Row label="Marque" value={product.brand} />
-            <Row label="Modèle" value={product.model_name} />
+            <Row label={t.id} value={<span className="font-mono text-xs">{product.katrya_id}</span>} />
+            <Row label={t.brand} value={product.brand} />
+            <Row label={t.model} value={product.model_name} />
             {product.serial_number && (
               <Row
-                label="N° de série"
+                label={t.serial}
                 value={<span className="font-mono text-xs">{product.serial_number}</span>}
               />
             )}
             <Row
-              label="Statut"
+              label={t.status}
               value={
                 <span
                   className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-xs"
                   style={{ backgroundColor: ink, color: '#fff' }}
                 >
-                  ✓ Authentique
+                  ✓ {t.authentic}
                 </span>
               }
             />
@@ -234,7 +248,7 @@ export default async function PassportPage({ params }: PageProps) {
 
         {publicData && (
           <Panel accent={theme.accent}>
-            <PanelTitle displayClass={displayClass}>Informations</PanelTitle>
+            <PanelTitle displayClass={displayClass}>{t.information}</PanelTitle>
             <div className="space-y-2 text-sm">
               {Object.entries(publicData)
                 .filter(([key, value]) =>
@@ -246,10 +260,10 @@ export default async function PassportPage({ params }: PageProps) {
                 .map(([key, value]) => (
                   <Row
                     key={key}
-                    label={passportFieldLabel(key)}
+                    label={passportFieldLabel(key, locale)}
                     value={
                       <span style={{ color: 'var(--pp-value)' }}>
-                        {key === 'category' ? categoryLabel(String(value)) : String(value)}
+                        {key === 'category' ? categoryLabel(String(value), locale) : String(value)}
                       </span>
                     }
                   />
@@ -264,14 +278,14 @@ export default async function PassportPage({ params }: PageProps) {
             <div className="flex items-center gap-2 mb-3">
               <span style={{ fontSize: 16 }}>⚡</span>
               <h2 className={`text-sm font-semibold text-violet-700 uppercase tracking-widest ${displayClass}`}>
-                Certifié Blockchain
+                {t.certifiedBlockchain}
               </h2>
             </div>
             <div className="space-y-2 text-sm">
-              <Row label="Réseau" value={<span className="text-violet-700 font-semibold">Polygon Mainnet</span>} />
-              <Row label="Token ID" value={<span className="font-mono text-xs">#{nftCert.token_id}</span>} />
+              <Row label={t.network} value={<span className="text-violet-700 font-semibold">Polygon Mainnet</span>} />
+              <Row label={t.tokenId} value={<span className="font-mono text-xs">#{nftCert.token_id}</span>} />
               <Row
-                label="Propriétaire"
+                label={t.owner}
                 value={
                   <span className="font-mono text-xs" style={{ color: 'var(--pp-value)' }}>
                     {nftCert.owner_address.slice(0, 6)}...{nftCert.owner_address.slice(-4)}
@@ -279,10 +293,10 @@ export default async function PassportPage({ params }: PageProps) {
                 }
               />
               <Row
-                label="Certifié le"
+                label={t.certifiedOn}
                 value={
                   <span className="text-xs" style={{ color: 'var(--pp-value)' }}>
-                    {new Date(nftCert.minted_at).toLocaleDateString('fr-FR')}
+                    {new Date(nftCert.minted_at).toLocaleDateString(dateLocale(locale))}
                   </span>
                 }
               />
@@ -293,7 +307,7 @@ export default async function PassportPage({ params }: PageProps) {
                   rel="noopener noreferrer"
                   className="text-xs text-blue-700 hover:text-blue-900 underline underline-offset-2"
                 >
-                  Voir la transaction ↗
+                  {t.viewTransaction}
                 </a>
                 <a
                   href={`https://polygonscan.com/token/${nftCert.contract_address}?a=${nftCert.token_id}`}
@@ -301,7 +315,7 @@ export default async function PassportPage({ params }: PageProps) {
                   rel="noopener noreferrer"
                   className="text-xs text-blue-700 hover:text-blue-900 underline underline-offset-2"
                 >
-                  Voir le NFT ↗
+                  {t.viewNft}
                 </a>
               </div>
             </div>
@@ -314,13 +328,13 @@ export default async function PassportPage({ params }: PageProps) {
             <div className="flex items-center gap-2">
               <span style={{ fontSize: 14, opacity: 0.45 }}>⚡</span>
               <p className="text-xs" style={{ color: 'var(--pp-label)' }}>
-                Certification blockchain en attente
+                {t.blockchainPending}
               </p>
             </div>
           </div>
         )}
 
-        <AddToWardrobeButton productId={product.id} katryaId={product.katrya_id} accent={ink} />
+        <AddToWardrobeButton productId={product.id} katryaId={product.katrya_id} accent={ink} locale={locale} />
       </div>
 
       <div
@@ -335,15 +349,19 @@ export default async function PassportPage({ params }: PageProps) {
           className={`text-xs tracking-widest uppercase ${displayClass}`}
           style={{ color: 'var(--pp-label)' }}
         >
-          Powered by Connexshion NFC
+          {t.poweredBy}
         </p>
       </div>
     </main>
   )
 }
 
-/** Logo de la marque, ou son nom en toutes lettres si elle n'en a pas depose. */
-function BrandMark({
+/**
+ * Grand logo d'entete, centre. La marque depose une image rectangulaire
+ * (champ `center_logo_url` du theme) ; sans image, on retombe sur son nom en
+ * toutes lettres pour ne jamais laisser l'entete vide.
+ */
+function HeaderLogo({
   theme,
   name,
   displayClass,
@@ -352,21 +370,21 @@ function BrandMark({
   name?: string
   displayClass: string
 }) {
-  if (theme.logoUrl) {
+  if (theme.centerLogoUrl) {
     return (
       // eslint-disable-next-line @next/next/no-img-element
       <img
-        src={theme.logoUrl}
+        src={theme.centerLogoUrl}
         alt={name || 'Connexshion'}
-        style={{ height: theme.logoHeight ?? 34 }}
-        className="w-auto"
+        style={{ height: theme.centerLogoHeight ?? 48, maxHeight: 72, maxWidth: 240 }}
+        className="w-auto object-contain"
       />
     )
   }
   return (
     <span
-      className={`text-xs tracking-[0.3em] uppercase ${displayClass}`}
-      style={{ color: 'var(--pp-label)' }}
+      className={`text-base sm:text-lg font-semibold tracking-[0.25em] uppercase ${displayClass}`}
+      style={{ color: 'var(--pp-fg)' }}
     >
       {name || 'Connexshion'}
     </span>

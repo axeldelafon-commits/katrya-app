@@ -3,6 +3,7 @@
 import { useState } from 'react'
 import { createBrowserClient } from '@supabase/ssr'
 import { useRouter } from 'next/navigation'
+import { UI, type Locale } from '@/lib/i18n'
 
 interface Props {
   productId: string
@@ -12,9 +13,12 @@ interface Props {
    * passeport transmet ici l'encre de la marque, deja validee en contraste.
    */
   accent?: string
+  /** Langue du passeport, pour que le bouton suive la page. */
+  locale?: Locale
 }
 
-export default function AddToWardrobeButton({ productId, katryaId, accent = '#111111' }: Props) {
+export default function AddToWardrobeButton({ productId, katryaId, accent = '#111111', locale = 'fr' }: Props) {
+  const t = UI[locale]
   const [loading, setLoading] = useState(false)
   const [added, setAdded] = useState(false)
   const [error, setError] = useState('')
@@ -55,14 +59,14 @@ export default function AddToWardrobeButton({ productId, katryaId, accent = '#11
     return (
       <div className="mt-6">
         <div className="w-full bg-emerald-50 border border-emerald-300 text-emerald-800 py-3 rounded-xl text-center font-medium">
-          ✓ Ajouté à votre dressing
+          {t.addedToWardrobe}
         </div>
         <button
           onClick={() => router.push('/wardrobe')}
           className="w-full mt-2 text-sm underline text-center hover:opacity-70"
           style={{ color: 'var(--pp-label)' }}
         >
-          Voir mon dressing →
+          {t.seeMyWardrobe}
         </button>
       </div>
     )
@@ -76,7 +80,7 @@ export default function AddToWardrobeButton({ productId, katryaId, accent = '#11
         className="w-full text-white py-3 rounded-xl font-semibold transition-opacity hover:opacity-85 disabled:opacity-50 text-sm uppercase tracking-wider"
         style={{ backgroundColor: accent }}
       >
-        {loading ? 'Ajout en cours...' : '+ Ajouter à mon dressing'}
+        {loading ? t.adding : t.addToWardrobe}
       </button>
       {error && (
         <p className="text-red-700 text-xs text-center mt-2">{error}</p>
