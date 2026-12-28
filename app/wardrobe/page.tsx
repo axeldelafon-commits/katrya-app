@@ -51,7 +51,7 @@ function KatryaMenu() {
           href="/"
           className="text-white font-semibold tracking-widest text-sm uppercase hover:opacity-70 transition"
         >
-          KATRYA
+          Connexshion
         </Link>
       </div>
     </nav>
@@ -248,7 +248,7 @@ export default function WardrobePage() {
         <div className="text-6xl">\uD83D\uDC57</div>
         <h1 className="text-2xl font-bold tracking-widest uppercase">Mon Dressing</h1>
         <p className="text-gray-400 text-sm text-center max-w-xs">
-          Connecte-toi pour acc\u00E9der \u00E0 ta collection personnelle KATRYA
+          Connecte-toi pour acc\u00E9der \u00E0 ta collection personnelle Connexshion
         </p>
         <div className="flex gap-3">
           <Link href="/auth" className="px-6 py-2.5 bg-white text-black text-sm font-semibold rounded-full hover:opacity-90 transition">
@@ -344,7 +344,7 @@ export default function WardrobePage() {
             <p className="text-gray-500 text-sm text-center whitespace-pre-line">
               {filter === 'favorites'
                 ? 'Aucun favori pour l\u2019instant.'
-                : 'Ton dressing est vide.\nScanne une puce NFC KATRYA pour commencer !'}
+                : 'Ton dressing est vide.\nScanne une puce NFC Connexshion pour commencer !'}
             </p>
           </div>
         ) : (

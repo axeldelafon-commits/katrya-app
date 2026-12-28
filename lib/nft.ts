@@ -2,12 +2,12 @@ import { ethers } from 'ethers'
 
 /**
  * lib/nft.ts
- * Couche NFT/Blockchain pour KATRYA
+ * Couche NFT/Blockchain pour Connexshion
  * Stack : ethers.js v6 + Alchemy RPC (gratuit) + Polygon
  *
  * Aucune dépendance payante. Aucune commission sur les mints.
  * Le contrat ERC-721 est déployé une seule fois (voir contracts/KatryaNFT.sol)
- * et appartient à 100% à KATRYA.
+ * et appartient à 100% à Connexshion.
  *
  * tokenURI : URL publique vers /api/nft/metadata/[tokenId]
  * Compatible OpenSea, Polygonscan, Rarible, etc.
@@ -71,14 +71,14 @@ export function buildNFTMetadata(params: BuildNFTMetadataParams): NFTMetadata {
 
   return {
     name: `${brand} ${model_name} — ${katrya_id}`,
-    description: description ?? `Certificat numérique KATRYA pour ${brand} ${model_name}.`,
+    description: description ?? `Certificat numérique Connexshion pour ${brand} ${model_name}.`,
     image,
     attributes: [
       { trait_type: 'Brand', value: brand },
       { trait_type: 'Model', value: model_name },
       { trait_type: 'Category', value: category },
       { trait_type: 'Status', value: status },
-      { trait_type: 'KATRYA ID', value: katrya_id },
+      { trait_type: 'Connexshion ID', value: katrya_id },
     ],
   }
 }

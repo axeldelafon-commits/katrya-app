@@ -2,7 +2,7 @@
  * app/api/nft/transfer/route.ts
  * POST /api/nft/transfer
  *
- * Transfère le NFT d'un produit KATRYA vers le wallet d'un client.
+ * Transfère le NFT d'un produit Connexshion vers le wallet d'un client.
  * Utilise ethers.js + Alchemy (stack 100% gratuit).
  *
  * Body JSON attendu :

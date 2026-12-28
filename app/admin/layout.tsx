@@ -19,7 +19,7 @@ export default async function AdminLayout({
     return (
       <div style={{ fontFamily: 'system-ui, sans-serif', minHeight: '100vh', background: '#0a0a0a', color: '#fff' }}>
         <nav style={{ display: 'flex', gap: 24, padding: '16px 32px', borderBottom: '1px solid #222', alignItems: 'center' }}>
-          <span style={{ fontWeight: 700, letterSpacing: 2, fontSize: 18 }}>KATRYA Admin</span>
+          <span style={{ fontWeight: 700, letterSpacing: 2, fontSize: 18 }}>Connexshion Admin</span>
           <Link href="/admin/products" style={{ color: '#aaa', textDecoration: 'none' }}>Produits</Link>
           <Link href="/admin/products/new" style={{ color: '#aaa', textDecoration: 'none' }}>Nouveau produit</Link>
           <Link href="/admin/wardrobe" style={{ color: '#aaa', textDecoration: 'none' }}>Dressing Virtuel</Link>

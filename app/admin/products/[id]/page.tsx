@@ -69,7 +69,7 @@ export default async function ProductDetailPage({
         <div style={card}>
           <h3 style={{ margin: '0 0 12px' }}>Infos produit</h3>
           <p><strong>Marque :</strong> {product.brand}</p>
-          <p><strong>ID KATRYA :</strong> <code>{product.katrya_id}</code></p>
+          <p><strong>ID Connexshion :</strong> <code>{product.katrya_id}</code></p>
           <p><strong>Statut :</strong> {product.status}</p>
           <p><strong>Catégorie :</strong> {product.category}</p>
           <p><strong>SKU :</strong> {product.sku ?? '—'}</p>

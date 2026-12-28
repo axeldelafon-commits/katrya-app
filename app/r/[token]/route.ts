@@ -3,7 +3,7 @@
  * GET /r/:token — point d'entree des scans NFC.
  *
  * Quatre situations que l'utilisateur final ne doit jamais confondre :
- *   - puce inconnue          -> /tag/not-found  (le produit n'est pas un KATRYA)
+ *   - puce inconnue          -> /tag/not-found  (le produit n'est pas un Connexshion)
  *   - puce revoquee          -> /tag/revoked    (elle a existe, elle ne vaut plus rien)
  *   - puce suspendue         -> /tag/inactive   (mise en pause, reversible)
  *   - panne d'infrastructure -> /tag/error      (service indisponible)

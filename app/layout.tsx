@@ -2,8 +2,8 @@ import type { Metadata } from 'next'
 import './globals.css'
 
 export const metadata: Metadata = {
-  title: 'KATRYA — Authentification NFC',
-  description: 'Passeport numérique pour produits authentifiés KATRYA',
+  title: 'Connexshion — Authentification NFC',
+  description: 'Passeport numérique pour produits authentifiés Connexshion',
 }
 
 export default function RootLayout({

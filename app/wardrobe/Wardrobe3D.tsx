@@ -71,7 +71,7 @@ export default function Wardrobe3D({ items }: { items: Wardrobe3DItem[] }) {
   if (items.length === 0) {
     return (
       <div className="flex items-center justify-center h-full bg-white text-gray-400 text-sm p-8 text-center">
-        Ton dressing est vide. Scanne une puce NFC KATRYA pour commencer.
+        Ton dressing est vide. Scanne une puce NFC Connexshion pour commencer.
       </div>
     )
   }

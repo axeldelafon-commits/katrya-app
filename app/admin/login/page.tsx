@@ -34,7 +34,7 @@ export default function LoginPage() {
   return (
     <main className="min-h-screen bg-black flex items-center justify-center p-6">
       <div className="w-full max-w-sm">
-        <h1 className="text-2xl font-bold text-white text-center mb-8">KATRYA Admin</h1>
+        <h1 className="text-2xl font-bold text-white text-center mb-8">Connexshion Admin</h1>
         <form onSubmit={handleLogin} className="space-y-4">
           <div>
             <label className="block text-sm text-gray-400 mb-1">Email</label>
