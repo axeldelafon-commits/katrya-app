@@ -9,16 +9,16 @@
  * Toute nouvelle categorie doit donc etre ajoutee ici ET dans le regroupement.
  */
 export const PRODUCT_CATEGORIES = [
-  { value: 'tops', label: 'Haut (t-shirt, chemise, pull)' },
-  { value: 'bottoms', label: 'Bas (pantalon, jean, short)' },
-  { value: 'outerwear', label: 'Veste / manteau' },
-  { value: 'dresses', label: 'Robe' },
-  { value: 'full-body', label: 'Piece complete (combinaison)' },
-  { value: 'shoes', label: 'Chaussures' },
-  { value: 'bags', label: 'Sac / maroquinerie' },
-  { value: 'accessories', label: 'Accessoire' },
-  { value: 'hats', label: 'Chapeau / casquette' },
-  { value: 'jewelry', label: 'Bijou' },
+  { value: 'tops', label: 'Haut (t-shirt, chemise, pull)', labelEn: 'Top (t-shirt, shirt, knit)' },
+  { value: 'bottoms', label: 'Bas (pantalon, jean, short)', labelEn: 'Bottoms (trousers, jeans, shorts)' },
+  { value: 'outerwear', label: 'Veste / manteau', labelEn: 'Jacket / coat' },
+  { value: 'dresses', label: 'Robe', labelEn: 'Dress' },
+  { value: 'full-body', label: 'Piece complete (combinaison)', labelEn: 'Full piece (jumpsuit)' },
+  { value: 'shoes', label: 'Chaussures', labelEn: 'Shoes' },
+  { value: 'bags', label: 'Sac / maroquinerie', labelEn: 'Bag / leather goods' },
+  { value: 'accessories', label: 'Accessoire', labelEn: 'Accessory' },
+  { value: 'hats', label: 'Chapeau / casquette', labelEn: 'Hat / cap' },
+  { value: 'jewelry', label: 'Bijou', labelEn: 'Jewellery' },
 ] as const
 
 export type ProductCategory = (typeof PRODUCT_CATEGORIES)[number]['value']
@@ -30,6 +30,8 @@ export function isProductCategory(v: string): v is ProductCategory {
 }
 
 /** Libelle lisible pour une valeur stockee ; retourne la valeur brute si inconnue. */
-export function categoryLabel(value: string): string {
-  return PRODUCT_CATEGORIES.find(c => c.value === value)?.label ?? value
+export function categoryLabel(value: string, locale: 'fr' | 'en' = 'fr'): string {
+  const cat = PRODUCT_CATEGORIES.find(c => c.value === value)
+  if (!cat) return value
+  return locale === 'en' ? cat.labelEn : cat.label
 }

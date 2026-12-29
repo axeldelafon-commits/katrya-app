@@ -27,6 +27,16 @@ export interface BrandTheme {
   logoUrl?: string | null
   /** Hauteur d'affichage du logo, en pixels. */
   logoHeight?: number
+  /**
+   * Grand logo rectangulaire centre en haut du passeport. Propre a chaque
+   * marque, depose depuis l'admin. Sans lui, l'entete retombe sur le nom de
+   * la marque en toutes lettres.
+   */
+  centerLogoUrl?: string | null
+  /** Hauteur d'affichage du logo d'entete, en pixels. */
+  centerLogoHeight?: number
+  /** Langue par defaut du passeport : 'fr' ou 'en'. */
+  defaultLocale?: 'fr' | 'en'
   /** Petit embleme repris comme filigrane ou puce. Chemin public. */
   emblemUrl?: string | null
   /** Police des titres : 'display' (Archivo Narrow) ou 'sans' (defaut). */
@@ -40,9 +50,12 @@ export const DEFAULT_THEME: BrandTheme = {
   // sans marque identifiee, le passeport se rend en noir et blanc.
   accent: PASSPORT_INK,
   logoUrl: null,
+  centerLogoUrl: null,
+  centerLogoHeight: 48,
   emblemUrl: null,
   displayFont: 'sans',
   bodyFont: 'sans',
+  defaultLocale: 'fr',
 }
 
 /**
@@ -60,9 +73,12 @@ export function resolveTheme(raw: unknown): BrandTheme {
     accent: hex,
     logoUrl: typeof t.logo_url === 'string' && t.logo_url ? t.logo_url : null,
     logoHeight: typeof t.logo_height === 'number' ? t.logo_height : 34,
+    centerLogoUrl: typeof t.center_logo_url === 'string' && t.center_logo_url ? t.center_logo_url : null,
+    centerLogoHeight: typeof t.center_logo_height === 'number' ? t.center_logo_height : 48,
     emblemUrl: typeof t.emblem_url === 'string' && t.emblem_url ? t.emblem_url : null,
     displayFont: t.display_font === 'display' ? 'display' : 'sans',
     bodyFont: t.body_font === 'body' ? 'body' : 'sans',
+    defaultLocale: t.default_locale === 'en' ? 'en' : 'fr',
   }
 }
 
