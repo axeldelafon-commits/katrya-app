@@ -48,7 +48,7 @@ const LABELS_EN: Record<string, string> = {
  * `i18n` porte les traductions : donnee de structure, jamais une ligne du
  * tableau.
  */
-const HIDDEN = new Set(['main_image_url', 'story', 'brand', 'product_name', 'i18n'])
+const HIDDEN = new Set(['main_image_url', 'story', 'brand', 'product_name', 'i18n', 'authenticity_message'])
 
 export function passportFieldLabel(key: string, locale: 'fr' | 'en' = 'fr'): string {
   const table = locale === 'en' ? LABELS_EN : LABELS

@@ -1,6 +1,5 @@
 import { createServiceClient } from '@/lib/supabase/server'
 import { notFound } from 'next/navigation'
-import Link from 'next/link'
 import AddToWardrobeButton from './AddToWardrobeButton'
 import ImageGallery from './ImageGallery'
 import { resolveTheme, accentInk, type BrandTheme } from '@/lib/brand-theme'
@@ -144,15 +143,14 @@ export default async function PassportPage({ params, searchParams }: PageProps) 
           <HeaderLogo theme={theme} name={org?.name} displayClass={displayClass} />
         </div>
 
-        {/* Droite : lien dressing */}
+        {/* Droite : credit Connexshion */}
         <div className="justify-self-end">
-          <Link
-            href="/wardrobe"
-            className={`text-xs tracking-[0.2em] uppercase px-3 py-1 rounded-full transition-colors hover:opacity-70 whitespace-nowrap ${displayClass}`}
-            style={{ color: 'var(--pp-label)', border: '1px solid var(--pp-line)' }}
+          <span
+            className={`text-xs tracking-[0.2em] uppercase whitespace-nowrap ${displayClass}`}
+            style={{ color: 'var(--pp-label)' }}
           >
-            {t.myWardrobe}
-          </Link>
+            {t.poweredBy}
+          </span>
         </div>
       </div>
 
@@ -189,17 +187,6 @@ export default async function PassportPage({ params, searchParams }: PageProps) 
                 value={<span className="font-mono text-xs">{product.serial_number}</span>}
               />
             )}
-            <Row
-              label={t.status}
-              value={
-                <span
-                  className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-xs"
-                  style={{ backgroundColor: ink, color: '#fff' }}
-                >
-                  ✓ {t.authentic}
-                </span>
-              }
-            />
           </div>
         </Panel>
 
@@ -272,8 +259,8 @@ export default async function PassportPage({ params, searchParams }: PageProps) 
           </Panel>
         )}
 
-        {/* === CERTIFICATION BLOCKCHAIN === */}
-        {nftCert ? (
+        {/* === CERTIFICATION BLOCKCHAIN (affichee seulement si certifiee) === */}
+        {nftCert && (
           <div className="border border-violet-200 bg-violet-50 rounded-xl p-4 mb-4">
             <div className="flex items-center gap-2 mb-3">
               <span style={{ fontSize: 16 }}>⚡</span>
@@ -318,18 +305,6 @@ export default async function PassportPage({ params, searchParams }: PageProps) 
                   {t.viewNft}
                 </a>
               </div>
-            </div>
-          </div>
-        ) : (
-          <div
-            className="rounded-xl p-4 mb-4"
-            style={{ border: '1px solid var(--pp-line)' }}
-          >
-            <div className="flex items-center gap-2">
-              <span style={{ fontSize: 14, opacity: 0.45 }}>⚡</span>
-              <p className="text-xs" style={{ color: 'var(--pp-label)' }}>
-                {t.blockchainPending}
-              </p>
             </div>
           </div>
         )}
