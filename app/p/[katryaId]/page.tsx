@@ -133,7 +133,7 @@ export default async function PassportPage({ params, searchParams }: PageProps) 
       style={{
         backgroundImage: 'url(/brand-logos/cnx-watermark.png)',
         backgroundRepeat: 'repeat',
-        backgroundSize: '240px',
+        backgroundSize: '210px',
       }}
     >
       <div
