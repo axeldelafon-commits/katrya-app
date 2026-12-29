@@ -4,6 +4,7 @@ import { createBrowserClient } from '@supabase/ssr'
 import Link from 'next/link'
 import dynamic from 'next/dynamic'
 import type { Wardrobe3DItem } from './Wardrobe3D'
+import WalletButton from './WalletButton'
 
 // Lazy-load the 3D view (Three.js is ~600KB) only when the user opts in
 const Wardrobe3D = dynamic(() => import('./Wardrobe3D'), {
@@ -335,6 +336,8 @@ export default function WardrobePage() {
             </button>
           </div>
         )}
+
+        <WalletButton />
       </div>
 
       <div className="max-w-4xl mx-auto px-4 pb-12">
