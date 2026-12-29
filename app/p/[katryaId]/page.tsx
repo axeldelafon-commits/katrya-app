@@ -130,28 +130,31 @@ export default async function PassportPage({ params, searchParams }: PageProps) 
   return (
     <main className={`min-h-screen ${SURFACE} ${bodyClass}`}>
       <div
-        className="px-6 py-4 grid grid-cols-[1fr_auto_1fr] items-center gap-3"
+        className="px-6 py-4 flex flex-col items-center gap-3 text-center"
         style={{ borderBottom: '1px solid var(--pp-line)' }}
       >
-        {/* Gauche : selecteur de langue */}
-        <div className="justify-self-start">
-          <LanguageSelector current={locale} accent={ink} />
-        </div>
+        {/* Ligne 1, tout en haut : selecteur de langue */}
+        <LanguageSelector current={locale} accent={ink} />
 
-        {/* Centre : grand logo de la marque (repli sur son nom) */}
-        <div className="justify-self-center">
-          <HeaderLogo theme={theme} name={org?.name} displayClass={displayClass} />
-        </div>
+        {/* Logo de la marque, centre (repli sur son nom) */}
+        <HeaderLogo theme={theme} name={org?.name} displayClass={displayClass} />
 
-        {/* Droite : credit Connexshion */}
-        <div className="justify-self-end">
-          <span
-            className={`text-xs tracking-[0.2em] uppercase whitespace-nowrap ${displayClass}`}
-            style={{ color: 'var(--pp-label)' }}
+        {/* Credit Connexshion, le nom pointe vers le site */}
+        <p
+          className={`text-xs tracking-[0.2em] uppercase ${displayClass}`}
+          style={{ color: 'var(--pp-label)' }}
+        >
+          Powered by{' '}
+          <a
+            href="https://connexshion.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="underline underline-offset-2 transition-opacity hover:opacity-70"
+            style={{ color: ink }}
           >
-            {t.poweredBy}
-          </span>
-        </div>
+            Connexshion
+          </a>
+        </p>
       </div>
 
       <div className="max-w-lg mx-auto px-4 py-8">
