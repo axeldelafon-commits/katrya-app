@@ -18,9 +18,10 @@ export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
 
 function dressingUrl(req: NextRequest): string {
-  const canonical = process.env.NEXT_PUBLIC_APP_URL?.trim().replace(/\/+$/, '')
-  const base = canonical || req.nextUrl.origin
-  return `${base}/wardrobe`
+  // On reste sur le domaine depuis lequel le membre genere la carte
+  // (id.connexshion.com en production) : le lein wallet et le dressing
+  // partagent ainsi la meme session et la meme marque.
+  return `${req.nextUrl.origin}/wardrobe`
 }
 
 function buildSpec(url: string): CardSpec {
@@ -46,25 +47,6 @@ function buildSpec(url: string): CardSpec {
 
 export async function GET(req: NextRequest) {
   const url = dressingUrl(req)
-
-  // --- Mode diagnostic temporaire (retire avant la mise en production) ---
-  if (req.nextUrl.searchParams.get('debug') === 'cnxprobe') {
-    try {
-      const { bytes, serial } = await createApplePass(buildSpec(url))
-      return NextResponse.json({
-        ok: true,
-        serial,
-        bytes: bytes.byteLength,
-        dressingUrl: url,
-      })
-    } catch (err: any) {
-      return NextResponse.json(
-        { ok: false, status: err?.status ?? 500, error: err?.message ?? String(err) },
-        { status: 200 },
-      )
-    }
-  }
-  // --- fin mode diagnostic ---
 
   // Carte reservee aux membres connectes.
   const supabase = createClient()
