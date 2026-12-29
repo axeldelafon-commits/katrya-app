@@ -128,7 +128,14 @@ export default async function PassportPage({ params, searchParams }: PageProps) 
     .maybeSingle()
 
   return (
-    <main className={`min-h-screen ${SURFACE} ${bodyClass}`}>
+    <main
+      className={`min-h-screen ${SURFACE} ${bodyClass}`}
+      style={{
+        backgroundImage: 'url(/brand-logos/cnx-watermark.png)',
+        backgroundRepeat: 'repeat',
+        backgroundSize: '240px',
+      }}
+    >
       <div
         className="px-6 py-4 flex flex-col items-center gap-3 text-center"
         style={{ borderBottom: '1px solid var(--pp-line)' }}
