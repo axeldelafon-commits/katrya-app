@@ -1,5 +1,6 @@
 import { createServiceClient } from '@/lib/supabase/server'
 import { notFound } from 'next/navigation'
+import Link from 'next/link'
 import AddToWardrobeButton from './AddToWardrobeButton'
 import ImageGallery from './ImageGallery'
 import { resolveTheme, accentInk, type BrandTheme } from '@/lib/brand-theme'
@@ -140,8 +141,17 @@ export default async function PassportPage({ params, searchParams }: PageProps) 
         className="px-6 py-4 flex flex-col items-center gap-3 text-center"
         style={{ borderBottom: '1px solid var(--pp-line)' }}
       >
-        {/* Ligne 1, tout en haut : selecteur de langue */}
-        <LanguageSelector current={locale} accent={ink} />
+        {/* Ligne du haut : langue à gauche, dressing à droite */}
+        <div className="w-full flex items-center justify-between gap-3">
+          <LanguageSelector current={locale} accent={ink} />
+          <Link
+            href="/wardrobe"
+            className={`text-xs tracking-[0.2em] uppercase px-3 py-1 rounded-full transition-colors hover:opacity-70 whitespace-nowrap ${displayClass}`}
+            style={{ color: 'var(--pp-label)', border: '1px solid var(--pp-line)' }}
+          >
+            {t.myWardrobe}
+          </Link>
+        </div>
 
         {/* Logo de la marque, centre (repli sur son nom) */}
         <HeaderLogo theme={theme} name={org?.name} displayClass={displayClass} />
